@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rúbia Magalhães - Nutricionista Esportiva e Comportamental em Belo Horizonte. Transformação alimentar que sustenta corpo, mente e desempenho.">
+    <meta name="keywords" content="Nutricionista, Belo Horizonte, BH, Nutrição Esportiva, Nutrição Comportamental, Emagrecimento, UFMG">
+    <meta name="author" content="Rúbia Magalhães">
+    <title>Rúbia Magalhães | Nutricionista BH</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#FAF8F5',   // Off-white/Beige de fundo
+                            sand: '#E6DCCF',    // Areia escuro
+                            terracotta: '#D17C69', // Tom quente, presente em algumas roupas/posts
+                            green: {
+                                800: '#1A332B', // Verde bem escuro (logo e identidade)
+                                900: '#0F211C',
+                            }
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'], // Fonte limpa e moderna para textos
+                        serif: ['Cormorant Garamond', 'serif'], // Fonte elegante e sofisticada para títulos
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF8F5; /* brand-light */
+            color: #1A332B;
+        }
+        
+        .glass-header {
+            background: rgba(250, 248, 245, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #1A332B, #D17C69);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Suavização de imagens */
+        .img-soft-edge {
+            box-shadow: inset 0 0 50px rgba(250, 248, 245, 1);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-terracotta selection:text-white">
+
+    <header class="fixed w-full z-50 glass-header border-b border-brand-sand/30 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24">
+                
+                <!-- Logo Tipográfico Minimalista -->
+                <a href="#" class="flex flex-col items-center group">
+                    <span class="font-serif text-3xl font-semibold text-brand-green-800 tracking-wider uppercase group-hover:text-brand-terracotta transition-colors duration-300">Rúbia Magalhães</span>
+                    <span class="text-[10px] tracking-[0.3em] font-medium text-brand-green-800/60 uppercase mt-1">Nutricionista</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-10 items-center">
+                    <a href="#sobre" class="text-sm font-medium tracking-wide text-brand-green-800 hover:text-brand-terracotta transition-colors">Sobre</a>
+                    <a href="#filosofia" class="text-sm font-medium tracking-wide text-brand-green-800 hover:text-brand-terracotta transition-colors">Filosofia</a>
+                    <a href="#depoimentos" class="text-sm font-medium tracking-wide text-brand-green-800 hover:text-brand-terracotta transition-colors">Relatos</a>
+                    <a href="#contato" class="text-sm font-medium tracking-wide text-brand-green-800 hover:text-brand-terracotta transition-colors">Localização</a>
+                    
+                    <a href="https://wa.me/5531982527607?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20o%20acompanhamento%20nutricional." 
+                       target="_blank" 
+                       class="inline-flex items-center justify-center px-6 py-3 border border-brand-green-800 text-sm font-medium rounded-sm text-white bg-brand-green-800 hover:bg-brand-terracotta hover:border-brand-terracotta transition-all duration-300">
+                        Agendar Consulta
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="text-brand-green-800 focus:outline-none p-2" aria-label="Abrir menu">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="fixed inset-0 z-40 bg-brand-light transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col pt-24 px-6">
+            <button id="close-menu-button" class="absolute top-8 right-6 text-brand-green-800 p-2">
+                <i class="ph ph-x text-3xl"></i>
+            </button>
+            <div class="flex flex-col space-y-8 mt-10 text-center">
+                <a href="#sobre" class="mobile-link text-2xl font-serif text-brand-green-800">Sobre Mim</a>
+                <a href="#filosofia" class="mobile-link text-2xl font-serif text-brand-green-800">Minha Filosofia</a>
+                <a href="#depoimentos" class="mobile-link text-2xl font-serif text-brand-green-800">Depoimentos</a>
+                <a href="#contato" class="mobile-link text-2xl font-serif text-brand-green-800">Contato & Local</a>
+                <a href="https://wa.me/5531982527607" target="_blank" class="mobile-link mt-8 inline-block bg-brand-green-800 text-white py-4 rounded-sm font-medium tracking-wide">
+                    Agendar Agora
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 min-h-[90vh] flex items-center overflow-hidden">
+        <!-- Background subtle element -->
+        <div class="absolute top-0 right-0 -mr-40 -mt-40 w-96 h-96 rounded-full bg-brand-sand opacity-20 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-72 h-72 rounded-full bg-brand-terracotta opacity-10 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Text Content -->
+                <div class="lg:col-span-6 lg:pr-8 flex flex-col justify-center text-center lg:text-left order-2 lg:order-1">
+                    <div class="inline-flex items-center justify-center lg:justify-start gap-2 mb-6">
+                        <span class="w-8 h-[1px] bg-brand-terracotta"></span>
+                        <span class="text-xs font-bold tracking-[0.2em] uppercase text-brand-terracotta">Nutrição Esportiva & Comportamental</span>
+                    </div>
+                    
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-serif font-light leading-[1.1] mb-8 text-brand-green-900">
+                        Transformação que sustenta <br>
+                        <span class="font-medium italic text-brand-terracotta">corpo & mente.</span>
+                    </h1>
+                    
+                    <p class="text-lg text-brand-green-800/80 mb-10 max-w-lg mx-auto lg:mx-0 font-light leading-relaxed">
+                        Mude sua relação com a comida. Atendimento de excelência, focado em resultados reais, sem terrorismo nutricional.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center gap-6 justify-center lg:justify-start">
+                        <a href="https://wa.me/5531982527607?text=Olá,%20Rúbia!%20Gostaria%20de%20dar%20o%20primeiro%20passo%20para%20minha%20transformação." target="_blank" class="group relative px-8 py-4 bg-brand-green-800 text-white overflow-hidden rounded-sm w-full sm:w-auto text-center">
+                            <div class="absolute inset-0 w-full h-full bg-brand-terracotta transition-all duration-300 ease-out transform translate-y-full group-hover:translate-y-0"></div>
+                            <span class="relative flex items-center justify-center gap-2 font-medium tracking-wide text-sm uppercase">
+                                Agendar Avaliação <i class="ph ph-arrow-right"></i>
+                            </span>
+                        </a>
+                        
+                        <div class="flex items-center gap-3">
+                            <div class="flex -space-x-3">
+                                <div class="w-10 h-10 rounded-full border-2 border-brand-light bg-brand-sand flex items-center justify-center text-brand-green-800"><i class="ph-fill ph-star"></i></div>
+                                <div class="w-10 h-10 rounded-full border-2 border-brand-light bg-brand-sand flex items-center justify-center text-brand-green-800"><i class="ph-fill ph-star"></i></div>
+                                <div class="w-10 h-10 rounded-full border-2 border-brand-light bg-brand-sand flex items-center justify-center text-brand-green-800"><i class="ph-fill ph-star"></i></div>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-xs font-bold text-brand-green-900">5.0 de Nota</p>
+                                <p class="text-[10px] uppercase tracking-wider text-brand-green-800/60">+118 Avaliações no Google</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Imagem Principal (Autoridade) -->
+                <div class="lg:col-span-6 relative order-1 lg:order-2">
+                    <!-- Elemento decorativo atrás da foto -->
+                    <div class="absolute inset-0 border border-brand-green-800/20 rounded-t-full transform translate-x-4 -translate-y-4"></div>
+                    
+                    <div class="relative rounded-t-[10rem] overflow-hidden aspect-[4/5] sm:max-w-md mx-auto shadow-2xl">
+                        <!-- IMAGEM DA RÚBIA AQUI -->
+                        <img src="./top.png" 
+                             alt="Nutricionista Rúbia Magalhães" 
+                             class="w-full h-full object-cover object-center">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-light via-transparent to-transparent opacity-60"></div>
+                    </div>
+                    
+                    <!-- Badge flutuante -->
+                    <div class="absolute bottom-10 -left-4 sm:left-4 bg-white/90 backdrop-blur px-6 py-4 rounded-sm shadow-xl flex items-center gap-4">
+                        <i class="ph-fill ph-medal text-3xl text-brand-terracotta"></i>
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-brand-green-800">CRN9 34982</p>
+                            <p class="font-serif italic text-brand-green-900">Formada pela UFMG</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Espaço para a 2ª Foto -->
+                <div class="relative order-2 lg:order-1">
+                    <div class="aspect-square bg-brand-sand rounded-sm p-4 relative w-full max-w-md mx-auto lg:max-w-none">
+                        <div class="absolute inset-0 border border-brand-green-800/10 transform -translate-x-4 translate-y-4 -z-10"></div>
+                        <div class="w-full h-full bg-brand-light flex flex-col items-center justify-center border border-dashed border-brand-green-800/30 text-brand-green-800/50 p-8 text-center relative overflow-hidden group">
+                            
+                            <!-- INSTRUÇÃO: Substitua a url do src abaixo pelo link da sua SEGUNDA imagem -->
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHv9nBejHXBozmU_imKS9fQ0V69lvwF0WMJkkZ2-Sp0qQCIYAq6oM8YESSeCSZ3ZkhEtDMfqzjYzn6JOjKUqvzBREIRJ_fR26DL2cb3xISROZWCGyzwWbRBqgTIWbixCOCUD-T2=w1900-h1200-k-no" alt="Rúbia em atendimento ou estilo de vida" class="absolute inset-0 w-full h-full object-cover z-10 opacity-0 transition-opacity duration-500" onload="this.classList.remove('opacity-0')">
+                            
+                            <i class="ph flex-col ph-camera text-4xl mb-3"></i>
+                            <p class="text-sm font-medium font-serif italic">Espaço para a segunda foto</p>
+                            <p class="text-xs mt-2 uppercase tracking-widest">Atendimento / Lifestyle</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Estatísticas - Ajustado para mobile e desktop -->
+                    <div class="absolute -bottom-6 -right-6 lg:-bottom-8 lg:-right-8 bg-brand-green-800 text-white p-6 lg:p-8 rounded-sm shadow-xl z-20">
+                        <p class="text-3xl lg:text-4xl font-serif mb-1">+3k</p>
+                        <p class="text-[10px] lg:text-xs uppercase tracking-widest opacity-80">Vidas<br>Transformadas</p>
+                    </div>
+                </div>
+
+                <!-- Textos Sobre -->
+                <div class="order-1 lg:order-2">
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="w-12 h-[1px] bg-brand-green-800/30"></span>
+                        <h2 class="text-sm font-bold tracking-[0.2em] uppercase text-brand-green-800">A Profissional</h2>
+                    </div>
+                    
+                    <h3 class="text-4xl sm:text-5xl font-serif text-brand-green-900 mb-8 leading-tight">
+                        Muito prazer, <br>
+                        <span class="italic text-brand-terracotta">eu sou a Rúbia.</span>
+                    </h3>
+                    
+                    <div class="space-y-6 text-brand-green-800/80 font-light leading-relaxed">
+                        <p>
+                            Sou apaixonada por guiar pessoas na construção de uma relação mais leve e inteligente com a comida. Acredito firmemente que a alimentação não deve ser uma fonte de estresse, mas sim de vitalidade e prazer.
+                        </p>
+                        <p>
+                            Minha especialidade é unir o melhor de dois mundos: a <strong>Nutrição Esportiva</strong>, garantindo que você tenha performance e alcance seus objetivos físicos, e a <strong>Nutrição Comportamental</strong>, trabalhando a sua mente para que os resultados sejam verdadeiramente duradouros.
+                        </p>
+                        <blockquote class="pl-6 border-l-2 border-brand-terracotta font-serif text-xl italic text-brand-green-900 py-2">
+                            "Uma dieta não deve ser uma prisão. É uma ferramenta de libertação para o seu melhor desempenho."
+                        </blockquote>
+                        <p>
+                            Meu objetivo no consultório vai muito além de entregar um papel impresso. Meu papel é te ensinar a nutrir seu corpo de verdade, respeitando sua rotina, seus gostos e sua história.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-10">
+                        <a href="https://www.instagram.com/rubiamanutri" target="_blank" class="inline-flex items-center gap-3 text-brand-green-800 font-medium hover:text-brand-terracotta transition-colors group uppercase tracking-widest text-xs">
+                            <i class="ph ph-instagram-logo text-2xl group-hover:scale-110 transition-transform"></i>
+                            Acompanhe no Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="filosofia" class="py-24 bg-brand-green-900 text-brand-light relative overflow-hidden">
+        <!-- Textura sutil no fundo escuro -->
+        <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(#E6DCCF 1px, transparent 1px); background-size: 30px 30px;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-brand-terracotta text-sm font-bold tracking-[0.2em] uppercase mb-4 block">Abordagem Única</span>
+                <h2 class="text-4xl md:text-5xl font-serif mb-6">Como construímos o seu resultado</h2>
+                <p class="text-brand-light/70 font-light text-lg">Sem extremismos. Um método desenhado para se adaptar à sua vida, e não o contrário.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- Pilar 1 -->
+                <div class="border border-brand-light/10 p-10 hover:bg-brand-light/5 transition-colors duration-500 group">
+                    <div class="w-16 h-16 bg-brand-terracotta/20 rounded-full flex items-center justify-center text-brand-terracotta text-3xl mb-8 group-hover:scale-110 transition-transform duration-500">
+                        <i class="ph ph-brain"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif mb-4">Comportamental</h3>
+                    <p class="text-brand-light/60 font-light leading-relaxed text-sm">
+                        Entender o <em>porquê</em> você come é tão importante quanto o <em>que</em> você come. Trabalhamos questões emocionais para criar um ambiente de liberdade e paz com a comida.
+                    </p>
+                </div>
+
+                <!-- Pilar 2 -->
+                <div class="border border-brand-light/10 p-10 hover:bg-brand-light/5 transition-colors duration-500 group">
+                    <div class="w-16 h-16 bg-brand-terracotta/20 rounded-full flex items-center justify-center text-brand-terracotta text-3xl mb-8 group-hover:scale-110 transition-transform duration-500">
+                        <i class="ph ph-lightning"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif mb-4">Esportiva</h3>
+                    <p class="text-brand-light/60 font-light leading-relaxed text-sm">
+                        Estratégias específicas para otimizar seus treinos, acelerar a recuperação muscular e potencializar suas metas estéticas e de performance (como hipertrofia ou resistência).
+                    </p>
+                </div>
+
+                <!-- Pilar 3 -->
+                <div class="border border-brand-light/10 p-10 hover:bg-brand-light/5 transition-colors duration-500 group">
+                    <div class="w-16 h-16 bg-brand-terracotta/20 rounded-full flex items-center justify-center text-brand-terracotta text-3xl mb-8 group-hover:scale-110 transition-transform duration-500">
+                        <i class="ph ph-scales"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif mb-4">Emagrecimento</h3>
+                    <p class="text-brand-light/60 font-light leading-relaxed text-sm">
+                        O fim do efeito sanfona. Adaptamos a alimentação à sua rotina para que o processo de perda de gordura seja sustentável, sem sofrimento e definitivo.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="depoimentos" class="py-24 bg-brand-sand/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+                <div class="max-w-2xl">
+                    <div class="flex items-center gap-4 mb-4">
+                        <i class="ph-fill ph-google-logo text-3xl text-brand-green-800"></i>
+                        <div class="flex text-brand-terracotta text-lg">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-serif text-brand-green-900 mb-4">O que dizem os pacientes</h2>
+                    <p class="text-brand-green-800/70 font-light">Mais de 118 avaliações máximas. Resultados baseados em evidência e humanização.</p>
+                </div>
+                <div>
+                    <a href="https://www.google.com/maps/place/R%C3%BAbia+Magalh%C3%A3es+%7C+Nutricionista/data=!4m7!3m6!1s0xa699fd09c097bf:0x5c11c3b1156a3437!8m2!3d-19.9409157!4d-43.9375315!16s%2Fg%2F11tw__x6yk!19sChIJv5fACf2ZpgARNzRqFbHDEVw?authuser=0&hl=pt-BR&rclk=1" target="_blank" class="text-xs uppercase tracking-widest font-bold text-brand-green-800 hover:text-brand-terracotta border-b border-brand-green-800 hover:border-brand-terracotta pb-1 transition-colors">
+                        Ler todas as avaliações
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Comentário 1 -->
+                <div class="bg-white p-10 rounded-sm shadow-sm hover:shadow-md transition-shadow">
+                    <i class="ph-fill ph-quotes text-4xl text-brand-sand mb-6"></i>
+                    <p class="text-brand-green-800 font-light mb-8 italic text-sm leading-relaxed">
+                        "A Rúbia oferece um atendimento de excelência, humanizado, atento e totalmente baseado em evidências científicas. Ela realmente ensina a nutrir, não apenas a seguir uma dieta..."
+                    </p>
+                    <div class="flex items-center gap-4 border-t border-brand-sand pt-6">
+                        <div class="w-10 h-10 bg-brand-green-900 text-brand-light rounded-full flex items-center justify-center font-serif text-lg">P</div>
+                        <h4 class="font-bold text-brand-green-900 text-sm uppercase tracking-wider">Priscila Seixas Mourão</h4>
+                    </div>
+                </div>
+
+                <!-- Comentário 2 -->
+                <div class="bg-white p-10 rounded-sm shadow-sm hover:shadow-md transition-shadow">
+                    <i class="ph-fill ph-quotes text-4xl text-brand-sand mb-6"></i>
+                    <p class="text-brand-green-800 font-light mb-8 italic text-sm leading-relaxed">
+                        "Rúbia é uma excelente profissional! Atenciosa e atenta aos detalhes, ela consegue adaptar as dietas não só aos nossos objetivos, mas a nossa rotina e ao nosso momento de vida..."
+                    </p>
+                    <div class="flex items-center gap-4 border-t border-brand-sand pt-6">
+                        <div class="w-10 h-10 bg-brand-green-900 text-brand-light rounded-full flex items-center justify-center font-serif text-lg">S</div>
+                        <h4 class="font-bold text-brand-green-900 text-sm uppercase tracking-wider">Samuel Moreira</h4>
+                    </div>
+                </div>
+
+                <!-- Comentário 3 -->
+                <div class="bg-white p-10 rounded-sm shadow-sm hover:shadow-md transition-shadow">
+                    <i class="ph-fill ph-quotes text-4xl text-brand-sand mb-6"></i>
+                    <p class="text-brand-green-800 font-light mb-8 italic text-sm leading-relaxed line-clamp-6">
+                        "A Rúbia é sensacional, profissional exímia! Uma nutri que vai muito além de um plano alimentar. Compreende seus objetivos, sua metas esportivas, seus hábitos e questões comportamentais. Rúbia consegue criar um ambiente de muita liberdade..."
+                    </p>
+                    <div class="flex items-center gap-4 border-t border-brand-sand pt-6">
+                        <div class="w-10 h-10 bg-brand-green-900 text-brand-light rounded-full flex items-center justify-center font-serif text-lg">L</div>
+                        <h4 class="font-bold text-brand-green-900 text-sm uppercase tracking-wider">Louise Gomes</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-16 items-start">
+                
+                <!-- Informações de Contato -->
+                <div class="lg:col-span-5">
+                    <span class="text-brand-terracotta text-sm font-bold tracking-[0.2em] uppercase mb-4 block">Atendimento</span>
+                    <h2 class="text-4xl md:text-5xl font-serif text-brand-green-900 mb-10">Agende sua avaliação</h2>
+                    
+                    <div class="space-y-10">
+                        <!-- Endereço -->
+                        <div class="flex gap-6 items-start group">
+                            <div class="mt-1 text-brand-terracotta group-hover:scale-110 transition-transform">
+                                <i class="ph ph-map-pin-line text-3xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-brand-green-900 uppercase tracking-widest text-xs mb-2">Consultório BH</h3>
+                                <p class="text-brand-green-800/80 font-light">
+                                    Rua Viçosa, 43 - Bairro São Pedro<br>
+                                    Belo Horizonte - MG, 30330-160
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Contato -->
+                        <div class="flex gap-6 items-start group">
+                            <div class="mt-1 text-brand-terracotta group-hover:scale-110 transition-transform">
+                                <i class="ph ph-whatsapp-logo text-3xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-brand-green-900 uppercase tracking-widest text-xs mb-2">WhatsApp</h3>
+                                <a href="https://wa.me/5531982527607" target="_blank" class="text-brand-green-800/80 font-light hover:text-brand-terracotta transition-colors text-lg">
+                                    (31) 98252-7607
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Horários -->
+                        <div class="flex gap-6 items-start group">
+                            <div class="mt-1 text-brand-terracotta group-hover:scale-110 transition-transform">
+                                <i class="ph ph-clock text-3xl"></i>
+                            </div>
+                            <div class="w-full">
+                                <h3 class="font-bold text-brand-green-900 uppercase tracking-widest text-xs mb-3">Horário de Funcionamento</h3>
+                                <div class="space-y-2 text-brand-green-800/80 font-light text-sm border-t border-brand-sand/50 pt-3">
+                                    <div class="flex justify-between">
+                                        <span>Segunda a Sexta</span>
+                                        <span class="font-medium text-brand-green-900">07:00 as 21:00</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Sábado</span>
+                                        <span class="font-medium text-brand-green-900">09:00 as 13:00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-12">
+                        <a href="https://wa.me/5531982527607?text=Olá,%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" class="block w-full text-center px-8 py-4 bg-brand-green-800 text-white font-medium tracking-wide text-sm uppercase hover:bg-brand-green-900 transition-colors">
+                            Falar com a equipe
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mapa -->
+                <div class="lg:col-span-7 h-[500px] bg-brand-sand rounded-sm overflow-hidden">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3750.943180860555!2d-43.93972018446187!3d-19.94091568659616!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa699fd09c097bf%3A0x5c11c3b1156a3437!2sR%C3%BAbia%20Magalh%C3%A3es%20%7C%20Nutricionista!5e0!3m2!1spt-BR!2sbr!4v1686600000000!5m2!1spt-BR!2sbr" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0; filter: grayscale(50%) contrast(90%);" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+        <img src="https://tracker-email-tau.vercel.app/api/imagem?t=Organico_site_RUBIA-NUTRI-MG" width="1" height="1" style="display:none;" />
+    </section>
+
+    <footer class="bg-brand-green-900 text-brand-light py-16 border-t border-brand-light/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center border-b border-brand-light/10 pb-12 mb-8">
+                <div>
+                    <span class="font-serif text-3xl font-semibold tracking-wider uppercase block mb-1">Rúbia Magalhães</span>
+                    <span class="text-brand-terracotta text-xs tracking-[0.3em] uppercase">Nutricionista Esportiva e Comportamental</span>
+                </div>
+                <div class="flex md:justify-end gap-6">
+                    <a href="https://www.instagram.com/rubiamanutri" target="_blank" class="w-12 h-12 rounded-full border border-brand-light/20 flex items-center justify-center hover:bg-brand-terracotta hover:border-brand-terracotta transition-all">
+                        <i class="ph ph-instagram-logo text-xl"></i>
+                    </a>
+                    <a href="https://wa.me/5531982527607" target="_blank" class="w-12 h-12 rounded-full border border-brand-light/20 flex items-center justify-center hover:bg-brand-terracotta hover:border-brand-terracotta transition-all">
+                        <i class="ph ph-whatsapp-logo text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-light text-brand-light/50">
+                <p>&copy; 2026 Rúbia Magalhães. Todos os direitos reservados.</p>
+                <p>CRN9 34982 - UFMG</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão WhatsApp Flutuante 100% Redondo -->
+    <a href="https://wa.me/5531982527607?text=Olá,%20Rúbia!%20Estive%20no%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." 
+       target="_blank" 
+       class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:scale-110 transition-transform duration-300"
+       aria-label="Falar no WhatsApp">
+        <i class="ph-fill ph-whatsapp-logo text-3xl"></i>
+    </a>
+
+    <!-- Scripts para interatividade -->
+    <script>
+        // Menu Mobile
+        const btnMenu = document.getElementById('mobile-menu-button');
+        const btnCloseMenu = document.getElementById('close-menu-button');
+        const menu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            menu.classList.toggle('translate-x-full');
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        btnMenu.addEventListener('click', toggleMenu);
+        btnCloseMenu.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // Efeito de Header no Scroll
+        const header = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-sm');
+                // Reduz sutilmente a altura
+                header.querySelector('.h-24').classList.replace('h-24', 'h-20');
+            } else {
+                header.classList.remove('shadow-sm');
+                header.querySelector('.h-20')?.classList.replace('h-20', 'h-24');
+            }
+        });
+    </script>
+</body>
+</html>
